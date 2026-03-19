@@ -7,3 +7,5 @@ export interface Course {
   learners: string;
   price: string;
 }
+
+interface Lesson {}
