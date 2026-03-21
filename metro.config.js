@@ -6,7 +6,7 @@ const config = getDefaultConfig(__dirname);
 
 // Add alias support
 config.resolver.alias = {
-  '@': path.resolve(__dirname, './'),
+    '@': path.resolve(__dirname, './'),
 };
 
 module.exports = withNativeWind(config, { input: './global.css' });
