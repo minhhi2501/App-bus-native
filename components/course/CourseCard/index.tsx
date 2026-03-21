@@ -20,17 +20,7 @@ export default function CourseCard({
     onPress,
 }: Props) {
     return (
-        <Pressable
-            onPress={onPress}
-            className="rounded-2xl bg-white p-3 dark:bg-neutral-900"
-            style={{
-                shadowColor: '#000',
-                shadowOpacity: 0.08,
-                shadowRadius: 12,
-                shadowOffset: { width: 0, height: 6 },
-                elevation: 3,
-            }}
-        >
+        <Pressable onPress={onPress} className="rounded-2xl bg-white p-3 dark:bg-neutral-900">
             <Image
                 source={{ uri: thumbnail }}
                 style={{ width: '100%', height: 160, borderRadius: 12 }}

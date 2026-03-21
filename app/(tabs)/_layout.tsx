@@ -39,19 +39,6 @@ export default function TabsLayout() {
                     ),
                 }}
             />
-
-            <Tabs.Screen
-                name="home"
-                options={{
-                    title: 'Home',
-                    tabBarIcon: ({ color }) => (
-                        <View className="items-center">
-                            <Feather name="home" size={24} color={color} />
-                        </View>
-                    ),
-                }}
-            />
-
             <Tabs.Screen
                 name="downloads"
                 options={{

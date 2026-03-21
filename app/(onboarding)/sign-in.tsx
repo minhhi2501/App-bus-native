@@ -1,24 +1,51 @@
-import { useAuth } from '@/lib/contexts/authContext';
+import { useAuth } from '@/contexts/Auth';
+import { authService } from '@/services/AuthServices';
 import { Ionicons } from '@expo/vector-icons';
 import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
 import { SafeAreaView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import Toast from 'react-native-toast-message';
+
+const log = (...args: unknown[]) => {
+    if (__DEV__) {
+        console.log('[sign-in]', ...args);
+    }
+};
 
 export default function SignInScreen() {
+    const { setAuth } = useAuth();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
-    const { login } = useAuth();
 
     const handleSignIn = async () => {
-        setLoading(true);
-        const { success, error } = await login(email, password);
-        if (success) {
+        log('Sign In pressed', {
+            email: email.trim() || '(empty)',
+            hasPassword: password.length > 0,
+        });
+        try {
+            setLoading(true);
+            const res = await authService.login({ email, password });
+            if (!res.success) {
+                Toast.show({
+                    type: 'error',
+                    text1: 'Đăng nhập thất bại',
+                });
+                return;
+            }
+            setAuth({
+                user: res.data.user,
+                token: res.data.token,
+            });
             router.push('/(tabs)/discover');
-        } else {
-            console.log(error);
+        } catch {
+            Toast.show({
+                type: 'error',
+                text1: 'Đăng nhập thất bại',
+            });
+        } finally {
+            setLoading(false);
         }
-        setLoading(false);
     };
 
     return (
@@ -75,7 +102,7 @@ export default function SignInScreen() {
                         disabled={loading}
                     >
                         <Text className="text-lg font-semibold text-white">
-                            {loading ? 'Signing In...' : 'Sign In'}
+                            {loading ? 'Signing In…' : 'Sign In'}
                         </Text>
                     </TouchableOpacity>
                 </View>

@@ -1,4 +1,4 @@
-import { useAuth } from '@/lib/contexts/authContext';
+import { useAuth } from '@/contexts/Auth';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React from 'react';
@@ -62,9 +62,9 @@ export default function Header({
                         className="h-10 w-10 items-center justify-center rounded-full bg-gray-100"
                         onPress={handleProfilePress}
                     >
-                        {user?.avatar ? (
+                        {user?.image_proof ? (
                             <Image
-                                source={{ uri: user?.avatar }}
+                                source={{ uri: user.image_proof }}
                                 className="h-10 w-10 rounded-full"
                                 style={{ width: 40, height: 40, borderRadius: 20 }}
                             />
